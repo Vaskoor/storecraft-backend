@@ -165,17 +165,6 @@ class ProductController extends Controller
             'image' => ['sometimes', 'nullable', 'string', 'max:500'],
             'tags' => ['sometimes', 'array'],
             'stock' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:100000'],
-            'galleryImages' => ['sometimes', 'array'],
-            'options' => ['sometimes', 'array'],
-            'seo' => ['sometimes', 'array'],
-            'shipping' => ['sometimes', 'array'],
-            'categories' => ['sometimes', 'array'],
-            'swatchGroups' => ['sometimes', 'array'],
-            'attributes' => ['sometimes', 'array'],
-            'warnings' => ['sometimes', 'array'],
-            'sizeChart' => ['sometimes', 'array'],
-            'tryOn' => ['sometimes', 'array'],
-            'variants' => ['sometimes', 'array'],
         ];
 
         $data = $request->validate($rules);
@@ -186,11 +175,6 @@ class ProductController extends Controller
                 'costPerItem' => 'cost_per_item',
                 'chargeTax' => 'charge_tax',
                 'continueSellingWhenOutOfStock' => 'continue_selling_when_out_of_stock',
-                'galleryImages' => 'gallery_images',
-                'swatchGroups' => 'swatch_groups',
-                'sizeChart' => 'size_chart',
-                'tryOn' => 'try_on',
-                'attributes' => 'product_attributes',
             ][$k] ?? $k => $v,
         ])->all();
     }
