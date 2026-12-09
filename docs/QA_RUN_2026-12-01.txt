@@ -1,0 +1,47 @@
+== 1. GET /health (public) ==
+{"ok":true,"geminiConfigured":false,"service":"storecraft-backend","version":"1.0.0","time":"2026-12-01T12:10:18.305117Z"}
+== 2. GET /stores without token (expect 401) ==
+HTTP 401
+== 3. POST /auth/login ==
+token=1|OOHu7MKG...
+
+== 4. no X-Store-Slug (expect TENANT_MISSING) ==
+TENANT_MISSING
+== 5. unknown slug (expect TENANT_NOT_FOUND) ==
+TENANT_NOT_FOUND
+== 6. GET studio-decor products ==
+firstProductId=01m8rr6e4fwt… stockBefore=29 productCount=4
+
+== 7. GET other store's product id from wrong store (expect 404) ==
+HTTP 404
+== 8. PATCH other store's product from wrong store (expect 404) ==
+HTTP 404
+== 9. outsider access (expect TENANT_FORBIDDEN) ==
+TENANT_FORBIDDEN
+== 10. POST /orders/calculate (2 x product @68, WELCOME10 → expect subtotal 136, disc 13.6, ship 12, tax 10.1, total 144.5) ==
+{"subtotal": 136, "discountAmount": 13.6, "shippingCost": 12, "taxAmount": 10.1, "total": 144.5, "appliedDiscount": {"id": "01m8rr6e54s0hvd6cn04130p13", "code": "WELCOME10", "title": "10% welcome discount", "type": "percentage", "value": "10.00", "min_subtotal": "50.00"}, "discountError": null}
+== 11. discount validate unknown code (expect storefront copy) ==
+Code "MISSING" not found.
+== 12. POST /orders (COD → pending, server re-prices) ==
+orderNumber=#1051 serverTotal=144.5 paymentStatus=pending
+
+== 13. inventory after sale (expect stockBefore-2, committed 2) ==
+totalAvailable=27 committed=5
+== 14. adjustment ledger (expect Order entry delta -2) ==
+ledger OK: 2 Order entries delta -2, newAvailable=27
+== 15. himalayan-artisan state ==
+currency=NPR threshold=5000 products=4 themes=2 liveTheme=Himalayan Heritage
+== 16. NPR express shipping (expect 350) + 13% tax on 2000 (expect 260) ==
+shippingCost=350 taxAmount=260
+== 17. GraphQL store + products ==
+{"data":{"store":{"name":"Studio Decor","currency":"USD","productCount":4},"products":[{"title":"Ceramic Studio Vase","stockHealth":"in_stock"},{"title":"Brass Table Lamp","stockHealth":"in_stock"}]}}
+== 18. POST /agent (mock mode) ==
+status=mocked mock=True
+
+== 19. POST /agent/apply with the mock's actions ==
+ok=True firstResult={"type": "create_discount", "ok": true, "discountId": "01m8rr6mje7yxxmdc4wym9ynx4", "code": "SIDEKICK10"}
+== 20. GET /analytics/summary ==
+revenue=490.5 orders=3 aov=163.5 customers=3
+== 21. themes list (single live invariant) ==
+live=Studio Horizon themeCount=2
+QA SWEEP COMPLETE
