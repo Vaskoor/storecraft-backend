@@ -183,3 +183,7 @@ gh repo create storecraft-backend --private --source=. --push
 ---
 
 *Everything in this repository was written to match the behavior of the existing Storecraft frontend; the QA evidence is in [`docs/QA.md`](docs/QA.md).*
+
+## Live overview
+
+The admin this API powers is deployed at https://merodonvairakesh.dpdns.org — see screenshots above.
